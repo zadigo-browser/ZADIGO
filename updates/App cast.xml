@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Zadigo</title>
+        <item>
+            <title>0.29.3</title>
+            <pubDate>Fri, 25 Dec 2026 09:59:14 +0100</pubDate>
+            <sparkle:version>161</sparkle:version>
+            <sparkle:shortVersionString>0.29.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/zadigo-browser/ZADIGO/releases/download/updates/Zadigo-0.29.3.zip" length="169682966" type="application/octet-stream" sparkle:edSignature="tzCU5ZRWBugmB2NPggXrD76SftEH1SbKvlG5/LtegG4o85e5r4xMZ2YhV0jvyA/xYEzcKTINBb4Ne2ANSV7WAQ=="/>
+        </item>
+    </channel>
+</rss>
