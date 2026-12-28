@@ -6,6 +6,10 @@
 <meta name="description" content="Zadigo is a native, local-first browser for macOS. Spaces for every project, tabs that sleep instead of closing, locks for apps, sites, folders and notes, plus Notes and Clipboard built in.">
 <meta property="og:title" content="Zadigo — A Space for every thought">
 <meta property="og:description" content="A native, macOS browser with Spaces, sleeping tabs, locks, Notes and Clipboard.">
+<link rel="canonical" href="https://zadigo.app/">
+<meta property="og:url" content="https://zadigo.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zadigo">
 <meta name="theme-color" content="#FAF7F2">
 <title>Zadigo — A Space for every thought</title>
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -163,7 +167,8 @@ html.is-playing .tool .ic-play { display: none; }
 html.is-playing .tool .ic-pause { display: block; }
 
 /* ───────────── Deck & slides ───────────── */
-.deck { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y; }
+html, body { overscroll-behavior-x: none; }
+.deck { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y; overscroll-behavior: none; }
 .deck.grabbing { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .slide {
   position: absolute; inset: 0; overflow: hidden; isolation: isolate;
@@ -325,9 +330,15 @@ html.is-overview .ov-layer { opacity: 1; transition-delay: .35s; }
 /* Gesture hint */
 .hint { position: fixed; left: 50%; bottom: 96px; z-index: 41; transform: translate(-50%, 14px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; padding: 9px 16px 9px 10px; border-radius: 999px; font-size: 13px; font-weight: 550; color: var(--zd-ink); background: var(--zd-slide); border: 1px solid var(--zd-line); box-shadow: var(--zd-shadow); transition: opacity .5s var(--ease), transform .6s var(--spring); }
 .hint.show { opacity: 1; transform: translate(-50%, 0); }
-.hint-pad { position: relative; width: 46px; height: 24px; border-radius: 999px; border: 1.5px solid var(--zd-line); }
-.hint-pad i { position: absolute; top: 50%; left: 6px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--cur); box-shadow: 6px 0 0 -2px color-mix(in srgb, var(--cur) 45%, transparent), 12px 0 0 -3px color-mix(in srgb, var(--cur) 25%, transparent); animation: swipe 1.6s var(--ease) infinite; }
-@keyframes swipe { 0% { transform: translateX(22px); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-2px); opacity: 0; } }
+.hint { max-width: calc(100vw - 32px); box-sizing: border-box; }
+.hint-t { line-height: 1.35; }
+.hint-pad { position: relative; flex: none; width: 70px; height: 28px; border-radius: 999px; border: 1.5px solid var(--zd-line); }
+.hint-pad i { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; margin: -4px 0 0 -9px; border-radius: 50%; background: var(--cur); animation: hintSwipe 2.6s var(--ease) infinite; }
+.hint-pad i.f2 { margin-left: 1px; opacity: .6; }
+.hint-pad .hc { position: absolute; top: 50%; margin-top: -8px; font-size: 14px; line-height: 16px; font-weight: 700; color: var(--cur); opacity: .25; animation: hintArrow 2.6s ease-in-out infinite; }
+.hint-pad .hc.l { left: 6px; } .hint-pad .hc.r { right: 6px; animation-delay: 1.3s; }
+@keyframes hintSwipe { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-15px); } 50% { transform: translateX(0); } 75% { transform: translateX(15px); } }
+@keyframes hintArrow { 0%, 50%, 100% { opacity: .25; } 25% { opacity: 1; } }
 
 /* Toast */
 .toast { position: fixed; left: 50%; top: 76px; z-index: 60; transform: translate(-50%, -10px); opacity: 0; pointer-events: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--zd-on-accent); background: var(--cur); transition: opacity .3s, transform .45s var(--spring); }
@@ -924,8 +935,15 @@ html[data-theme="dark"][data-skin="system"], html[data-theme="dark"] [data-skin=
 .dl-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .dl-toast span { color: var(--zd-muted); font-size: 13px; }
 .dl-toast a { color: var(--zd-ember-ink); font-weight: 600; }
+.gest-dbg { position: fixed; left: 12px; bottom: 96px; z-index: 90; margin: 0; padding: 10px 12px; max-width: min(360px, calc(100vw - 24px)); border-radius: 10px; background: rgba(0, 0, 0, .78); color: #fff; font: 11px/1.45 ui-monospace, Menlo, monospace; pointer-events: none; white-space: pre-wrap; }
 /* ───────────── Responsive ───────────── */
-@media screen and (max-width: 1480px) { .tabs { display: none; } }
+/* Section tabs: the glass pill bar stays visible and tightens step by step on smaller screens */
+.tab { white-space: nowrap; }
+@media screen and (max-width: 1680px) { .tab { font-size: 13px; padding: 7px 11px; } }
+@media screen and (max-width: 1540px) { .tab { font-size: 12.5px; padding: 6px 9px; } .brand span { display: none; } .topbar { gap: 12px; } }
+@media screen and (max-width: 1400px) { .tab { font-size: 12px; padding: 6px 7px; } .tool { width: 38px; height: 38px; border-radius: 12px; } .tools { gap: 6px; } .btn-sm { padding: 0 14px; } }
+@media screen and (max-width: 1280px) { .tab { font-size: 11.5px; padding: 5px 6px; } .tools .btn-sm { display: none; } .topbar { gap: 10px; } }
+@media screen and (max-width: 1140px) { .tabs { display: none; } }
 @media screen and (max-width: 860px) {
   .inner { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 84px 20px 120px; gap: 30px; }
   .copy { max-width: none; }
@@ -1381,7 +1399,7 @@ html[data-theme="dark"][data-skin="system"], html[data-theme="dark"] [data-skin=
   </div>
 </footer>
 
-<div class="hint" id="hint" aria-hidden="true"><span class="hint-pad"><i></i></span><span>Swipe, scroll or press →</span></div>
+<div class="hint" id="hint" aria-hidden="true"><span class="hint-pad"><b class="hc l">‹</b><i class="f1"></i><i class="f2"></i><b class="hc r">›</b></span><span class="hint-t" id="hintT">Swipe left or right</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="panel" id="themePanel" role="dialog" aria-label="Appearance" hidden>
@@ -1575,7 +1593,7 @@ html[data-theme="dark"][data-skin="system"], html[data-theme="dark"] [data-skin=
       ds = null; drag = 0; render();
       var v = Array.from(ptrs.values()); pinch0 = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y); return;
     }
-    if (overview || e.button !== 0 || e.target.closest('input, textarea, [data-nodrag]')) return;
+    if (overview || e.button !== 0 || e.target.closest('input, textarea, select, [contenteditable="true"], [data-nodrag]')) return;
     ds = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, on: false };
   });
   deck.addEventListener('pointermove', function (e) {
@@ -1619,8 +1637,14 @@ html[data-theme="dark"][data-skin="system"], html[data-theme="dark"] [data-skin=
   document.addEventListener('click', function (e) { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.deck')) e.preventDefault(); });
 
-  /* Wheel / trackpad: one slide per gesture, pinch (ctrl+wheel) for overview */
-  var wheelAcc = 0, wheelLocked = false, wheelIdle = 0, wheelReset = 0;
+  /* Wheel / trackpad / Magic Mouse: one slide per swipe, both directions, pinch (ctrl+wheel) for overview.
+     After a move, the device's coasting is ignored. A new swipe is recognised straight away:
+     it either goes the other way, or starts small and grows after a short pause (coasting only fades). */
+  var wh = { acc: 0, lock: false, dir: 0, t: 0, last: 0, idle: 0, reset: 0, probe: null, single: 0 };
+  var whDbg = null;
+  try { if (/[?&]gestures\b/.test(location.search)) { whDbg = document.createElement('pre'); whDbg.className = 'gest-dbg'; document.body.appendChild(whDbg); } } catch (_) {}
+  function whLog(t) { if (!whDbg) return; var l = (whDbg.textContent ? whDbg.textContent.split('\n') : []); l.unshift(t); whDbg.textContent = l.slice(0, 18).join('\n'); }
+  function wheelCommit(dir) { user(); wh.dir = dir; wh.lock = true; wh.t = performance.now(); wh.acc = 0; wh.probe = null; whLog('→ MOVE ' + (dir > 0 ? 'next' : 'previous')); go(dir); }
   deck.addEventListener('wheel', function (e) {
     if (e.ctrlKey) {
       e.preventDefault();
@@ -1630,21 +1654,53 @@ html[data-theme="dark"][data-skin="system"], html[data-theme="dark"] [data-skin=
     }
     if (overview) return;
     var inner = slides[cur].querySelector('.inner');
-    var dominantX = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    var scr = e.target.closest ? e.target.closest('[data-scroll]') : null;
-    if (!dominantX && scr && scr.scrollHeight > scr.clientHeight + 4) { var sTop = scr.scrollTop <= 0, sBot = scr.scrollTop + scr.clientHeight >= scr.scrollHeight - 2; if ((e.deltaY > 0 && !sBot) || (e.deltaY < 0 && !sTop)) return; }
-    if (!dominantX && inner && inner.scrollHeight > inner.clientHeight + 4) {
-      var atTop = inner.scrollTop <= 0, atBottom = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2;
-      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+    var dx = e.deltaX, dy = e.deltaY;
+    if (e.deltaMode === 1) { dx *= 18; dy *= 18; } else if (e.deltaMode === 2) { dx *= deck.clientWidth; dy *= deck.clientHeight; }
+    var dominantX = Math.abs(dx) > Math.abs(dy);
+    if (!dominantX) {
+      var scr = e.target.closest ? e.target.closest('[data-scroll]') : null;
+      if (scr && scr.scrollHeight > scr.clientHeight + 4) { var sTop = scr.scrollTop <= 0, sBot = scr.scrollTop + scr.clientHeight >= scr.scrollHeight - 2; if ((dy > 0 && !sBot) || (dy < 0 && !sTop)) return; }
+      if (inner && inner.scrollHeight > inner.clientHeight + 4) {
+        var atTop = inner.scrollTop <= 1, atBottom = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 3;
+        if ((dy > 0 && !atBottom) || (dy < 0 && !atTop)) { whLog('scrolling slide content'); return; }
+      }
     }
     e.preventDefault();
-    clearTimeout(wheelIdle);
-    wheelIdle = setTimeout(function () { wheelLocked = false; wheelAcc = 0; }, 220);
-    if (wheelLocked) return;
-    wheelAcc += dominantX ? e.deltaX : e.deltaY;
-    clearTimeout(wheelReset);
-    wheelReset = setTimeout(function () { wheelAcc = 0; }, 260);
-    if (Math.abs(wheelAcc) > 46) { user(); go(wheelAcc > 0 ? 1 : -1); wheelAcc = 0; wheelLocked = true; }
+    var now = performance.now(), gap = now - wh.last; wh.last = now;
+    var d = dominantX ? dx : dy, mag = Math.abs(d), sg = d > 0 ? 1 : (d < 0 ? -1 : 0);
+    clearTimeout(wh.idle);
+    wh.idle = setTimeout(function unlock() {
+      var left = 600 - (performance.now() - wh.t);
+      if (wh.lock && left > 0) { wh.idle = setTimeout(unlock, left); return; }
+      wh.lock = false; wh.acc = 0; wh.probe = null; whLog('— quiet, ready');
+    }, 220);
+    clearTimeout(wh.single);
+    if (wh.lock) {
+      var fresh = false;
+      if (sg && sg !== wh.dir && mag > 6) fresh = true;
+      else if (gap > 30) {
+        wh.probe = [mag];
+        if (gap > 150 && mag >= 20) {
+          /* a lone click of a normal mouse wheel (nothing follows it) is its own move */
+          var stamp = now, sdir = sg;
+          wh.single = setTimeout(function () { if (wh.last === stamp && wh.lock) { wh.lock = false; wheelCommit(sdir); } }, 70);
+        }
+      }
+      else if (wh.probe) {
+        var p = wh.probe; p.push(mag);
+        var n = p.length;
+        if (n >= 3 && p[n - 1] > p[0] + 3 && p[n - 1] >= p[n - 2] && p[n - 1] >= p[0] * 1.5) { fresh = true; wh.acc = sg * (p[n - 2] + p[n - 3]); }
+        else if (n >= 5 || p[n - 1] < p[0]) wh.probe = null;
+      }
+      whLog((dominantX ? 'x ' : 'y ') + Math.round(d) + '  gap ' + Math.round(gap) + 'ms  ' + (fresh ? 'NEW SWIPE' : 'coasting (ignored)'));
+      if (!fresh) return;
+      wh.lock = false; wh.probe = null;
+      if (sg !== wh.dir) wh.acc = 0;
+    } else whLog((dominantX ? 'x ' : 'y ') + Math.round(d) + '  gap ' + Math.round(gap) + 'ms  total ' + Math.round(wh.acc + d));
+    wh.acc += d;
+    clearTimeout(wh.reset);
+    wh.reset = setTimeout(function () { wh.acc = 0; }, 260);
+    if (Math.abs(wh.acc) > 46) wheelCommit(wh.acc > 0 ? 1 : -1);
   }, { passive: false });
 
   /* Pointer-follow tilt, parallax and glow */
@@ -1827,12 +1883,17 @@ html[data-theme="dark"][data-skin="system"], html[data-theme="dark"] [data-skin=
   /* ── Gesture hint + nudge ── */
   var hint = $('hint');
   function hideHint() { hint.classList.remove('show'); }
+  var hintT = $('hintT');
+  if (hintT) {
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    hintT.textContent = coarse ? 'Swipe left or right to explore' : 'Swipe left or right with two fingers, drag, or press ← →';
+  }
   setTimeout(function () { if (!interacted && !overview) hint.classList.add('show'); }, 1100);
   setTimeout(function () {
     if (interacted || overview || reduce.matches || cur !== 0) return;
     drag = -0.06; render(); setTimeout(function () { if (!interacted) { drag = 0; render(); } }, 520);
   }, 1700);
-  setTimeout(hideHint, 7000);
+  setTimeout(hideHint, 10000);
 
   /* ── Resize & hash ── */
   var rz = 0;
