@@ -3,6 +3,17 @@
     <channel>
         <title>Zadigo</title>
         <item>
+            <title>0.30.3</title>
+            <pubDate>Wed, 30 Dec 2026 23:01:01 +0100</pubDate>
+            <sparkle:version>169</sparkle:version>
+            <sparkle:shortVersionString>0.30.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/zadigo-browser/ZADIGO/releases/download/updates/Zadigo-0.30.3.zip" length="170059734" type="application/octet-stream" sparkle:edSignature="QfyLGYm+szxXgAEJmYWH/GrjShw7be3Ub2q27Q9zlrMnYuWDzccDyvfYnTLV30iW/zcO6ScrdtuwkK8GJekBCw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/zadigo-browser/ZADIGO/releases/download/updates/Zadigo169-161.delta" sparkle:deltaFrom="161" length="3145474" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976528" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="L3tAHcbiTevVjYx9U3FoXXiv1Evhq0cZf/fPl1q7QaV0xUBJaQb4mJjYnTPL2kHlCJHOJEIJIVwEKuyD3La7Dw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.29.3</title>
             <pubDate>Fri, 25 Dec 2026 09:59:14 +0100</pubDate>
             <sparkle:version>161</sparkle:version>
